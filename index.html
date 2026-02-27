@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facilities and Equipment Floor Plan - USC Marshall</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;0,900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700;8..60,900&display=swap" rel="stylesheet">
+    <style>
+        /* === USC MARSHALL BRAND — MATCHES STACKED LAB SESSIONS PDF === */
+        :root {
+            --usc-cardinal: #990000;
+            --usc-cardinal-dark: #7a0000;
+            --usc-gold: #FFCC00;
+            --usc-gold-muted: #e6b800;
+            --text-dark: #1a1a1a;
+            --text-mid: #444;
+            --text-light: #666;
+            --text-muted: #888;
+            --border-light: #e0e0e0;
+            --bg-page: #f5f5f5;
+            --bg-card: #fafafa;
+            --bg-white: #ffffff;
+            /* Room palette — softer, professional tones */
+            --room-research-bg: #fef2f2;
+            --room-research-accent: #990000;
+            --room-standard-bg: #f8f8f8;
+            --room-standard-accent: #555;
+            --room-office-bg: #f0f5f0;
+            --room-office-accent: #4a7c59;
+            --room-reception-bg: #f0f7fc;
+            --room-reception-accent: #3a7ca5;
+            --room-backstage-bg: #fffbeb;
+            --room-backstage-accent: #b8960c;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Source Sans 3', 'Segoe UI', Arial, sans-serif;
+            background: var(--bg-page);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        /* === PRINT === */
+        @media print {
+            @page { size: letter landscape; margin: 0.25in; }
+            body { margin: 0; padding: 0; background: white; min-height: 100vh; }
+            .floor-layout-wrapper {
+                width: 10.5in; height: 8in; padding: 0 !important; margin: 0 !important;
+                display: flex; flex-direction: column; justify-content: flex-start;
+                box-shadow: none !important; overflow: visible !important; position: relative;
+            }
+            .floor-layout {
+                width: 100% !important; height: auto !important; flex: 1 !important;
+                margin: 0 !important; padding: 8px 30px 0 30px !important;
+            }
+            .header {
+                margin: 0 !important; padding: 14px 40px 16px !important; width: 100% !important;
+                -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+            }
+            .footer {
+                margin: 0 !important; padding: 8px 40px !important; font-size: 12px !important;
+                width: 100% !important;
+                -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+            }
+            .gold-bar { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        }
+
+        /* === WRAPPER === */
+        .floor-layout-wrapper {
+            position: relative;
+            width: 11in;
+            max-width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            background: var(--bg-white);
+            box-shadow: 0 1px 8px rgba(0,0,0,0.08), 0 4px 24px rgba(0,0,0,0.04);
+            overflow: hidden;
+            min-height: 100vh;
+        }
+
+        /* ============================
+           HEADER — PDF-matched
+           ============================ */
+        .header {
+            background: var(--usc-cardinal);
+            padding: 18px 40px 20px;
+            width: 100%;
+            position: relative;
+        }
+
+        .header-eyebrow {
+            color: rgba(255,255,255,0.75);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .header h1 {
+            color: #fff;
+            font-family: 'Source Serif 4', Georgia, serif;
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 0.3px;
+            line-height: 1.15;
+            margin: 0 0 6px;
+        }
+
+        .header-subtitle {
+            color: rgba(255,255,255,0.88);
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .header-badge {
+            position: absolute;
+            top: 18px;
+            right: 40px;
+            background: var(--usc-cardinal-dark);
+            color: #fff;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* Gold accent bar — matches PDF separator */
+        .gold-bar {
+            height: 4px;
+            background: linear-gradient(90deg, var(--usc-gold) 0%, var(--usc-gold-muted) 100%);
+            width: 100%;
+        }
+
+        /* ============================
+           LEGEND — card-style like PDF
+           ============================ */
+        .legend-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            padding: 8px 40px;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-light);
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-mid);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .legend-swatch {
+            width: 14px;
+            height: 14px;
+            border-radius: 2px;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .legend-swatch.research { background: var(--room-research-bg); border-left: 3px solid var(--room-research-accent); }
+        .legend-swatch.standard { background: var(--room-standard-bg); border-left: 3px solid var(--room-standard-accent); }
+        .legend-swatch.office { background: var(--room-office-bg); border-left: 3px solid var(--room-office-accent); }
+        .legend-swatch.reception { background: var(--room-reception-bg); border: 1px dashed var(--room-reception-accent); }
+        .legend-swatch.backstage { background: var(--room-backstage-bg); border: 1px dashed var(--room-backstage-accent); }
+        .legend-swatch.storage { background: #333; }
+
+        /* ============================
+           GRID LAYOUT
+           ============================ */
+        .floor-layout {
+            display: grid;
+            grid-template-columns: 1.8fr 0.35fr 1.5fr 1.5fr 0.35fr 1.8fr;
+            grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr 0.5fr;
+            gap: 0;
+            background: var(--bg-white);
+            padding: 10px 40px 0 40px;
+            width: 100%;
+            flex: 1;
+            min-height: 600px;
+            position: relative;
+        }
+
+        /* ============================
+           ROOM CARDS — PDF card style
+           ============================ */
+        .room {
+            background: var(--bg-white);
+            border: 1px solid var(--border-light);
+            padding: 10px 10px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            margin: 2px;
+            font-size: 16px;
+            transition: box-shadow 0.15s ease;
+        }
+
+        .room-research {
+            background: var(--room-research-bg);
+            border-left: 3px solid var(--room-research-accent);
+        }
+        .room-standard {
+            background: var(--room-standard-bg);
+            border-left: 3px solid var(--room-standard-accent);
+        }
+        .room-office {
+            background: var(--room-office-bg);
+            border-left: 3px solid var(--room-office-accent);
+        }
+
+        .room-reception {
+            background: var(--room-reception-bg);
+            border: 1px dashed var(--room-reception-accent);
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            font-size: 16px;
+            position: relative;
+            margin: 2px;
+        }
+
+        .backstage {
+            background: var(--room-backstage-bg);
+            border: 1px dashed var(--room-backstage-accent);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 2px;
+            padding: 6px 10px;
+            font-size: 14px;
+            position: relative;
+        }
+
+        .storage-area {
+            grid-column: 2 / 6;
+            grid-row: 1;
+            align-self: start;
+            height: 48px;
+            background: #2c2c2c;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 2px;
+            z-index: 10;
+            position: relative;
+        }
+
+        /* Corridors */
+        .corridor {
+            background: var(--bg-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            color: #aaa;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .corridor-vertical {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+
+        .corridor-upper {
+            grid-column: 2 / 6;
+            grid-row: 1;
+            height: 20px;
+            margin-top: 48px;
+            background: var(--bg-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 7px;
+            color: #aaa;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 600;
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+            position: relative;
+            z-index: 5;
+        }
+
+        .corridor-upper-text { position: relative; z-index: 10; }
+
+        .corridor-divider {
+            position: absolute;
+            width: 4px;
+            height: 100%;
+            background: var(--usc-gold);
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+        }
+
+        /* Grid Assignments — same as original */
+        .room-112-e { grid-column: 1; grid-row: 1; }
+        .room-112-d { grid-column: 1; grid-row: 2; }
+        .room-112-c { grid-column: 1; grid-row: 3; }
+        .room-112-b { grid-column: 1; grid-row: 4; }
+        .room-112-a { grid-column: 1; grid-row: 5 / 7; }
+
+        .corridor-112 { grid-column: 2; grid-row: 1 / 7; }
+
+        .backstage-112 { grid-column: 3; grid-row: 1; align-self: end; margin-bottom: 2px; height: auto; flex: 1; }
+        .room-112-f { grid-column: 3; grid-row: 2; }
+        .room-112-g { grid-column: 3; grid-row: 3; }
+        .room-112-h { grid-column: 3; grid-row: 4 / 6; }
+        .reception-112 { grid-column: 3; grid-row: 6; align-self: stretch; height: auto; margin-bottom: 40px; }
+
+        .backstage-110 { grid-column: 4; grid-row: 1; align-self: end; margin-bottom: 2px; height: auto; flex: 1; }
+        .room-110-f { grid-column: 4; grid-row: 2; }
+        .room-110-g { grid-column: 4; grid-row: 3; }
+        .room-110-h { grid-column: 4; grid-row: 4 / 6; }
+        .reception-110 { grid-column: 4; grid-row: 6; align-self: stretch; height: auto; margin-bottom: 40px; }
+
+        .corridor-middle {
+            grid-column: 3 / 5; grid-row: 6;
+            align-self: end; height: 40px;
+            border-top: 1px solid var(--border-light);
+            position: relative;
+        }
+
+        .corridor-110 { grid-column: 5; grid-row: 1 / 7; }
+
+        .room-110-e { grid-column: 6; grid-row: 1; }
+        .room-110-d { grid-column: 6; grid-row: 2; }
+        .room-110-c { grid-column: 6; grid-row: 3; }
+        .room-110-b { grid-column: 6; grid-row: 4; }
+        .room-110-a { grid-column: 6; grid-row: 5 / 7; }
+
+        .corridor-bottom {
+            grid-column: 1 / 7; grid-row: 7;
+            border-top: 1px solid var(--border-light);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 9px; color: #aaa; letter-spacing: 1px;
+            text-transform: uppercase; font-weight: 600;
+            padding-bottom: 23px;
+        }
+
+        /* Entrance doors */
+        .entrance-doors {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 60px;
+            align-items: center;
+            z-index: 10;
+        }
+        .entrance-door {
+            width: 20px; height: 4px;
+            background: var(--usc-gold);
+            box-shadow: 0 1px 2px rgba(255, 204, 0, 0.3);
+        }
+        .entrance-door.vertical { width: 4px; height: 40px; }
+
+        /* Door Indicators */
+        .door { position: absolute; background: var(--usc-gold); width: 12px; height: 2px; }
+        .door-left { left: -2px; top: 50%; transform: translateY(-50%); width: 2px; height: 12px; }
+        .door-right { right: -2px; top: 50%; transform: translateY(-50%); width: 2px; height: 12px; }
+
+        /* ============================
+           ROOM CONTENT — refined type
+           ============================ */
+        .room-number {
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 13px;
+            margin-bottom: 3px;
+            letter-spacing: 0.3px;
+        }
+
+        .room-name {
+            color: var(--text-light);
+            font-size: 11.5px;
+            line-height: 1.2;
+            margin-bottom: 3px;
+            font-weight: 500;
+        }
+
+        .room-equipment {
+            color: var(--text-muted);
+            font-size: 9.5px;
+            line-height: 1.3;
+            margin-top: auto;
+            font-style: italic;
+            display: flex;
+            flex-wrap: wrap-reverse;
+            align-content: flex-end;
+            justify-content: flex-start;
+            gap: 2px;
+        }
+
+        /* Large rooms */
+        .room-112-a .room-number, .room-110-a .room-number,
+        .room-112-h .room-number, .room-110-h .room-number { font-size: 15px; }
+
+        .room-112-a .room-name, .room-110-a .room-name,
+        .room-112-h .room-name, .room-110-h .room-name { font-size: 13px; }
+
+        .room-112-a .room-equipment, .room-110-a .room-equipment,
+        .room-112-h .room-equipment, .room-110-h .room-equipment {
+            font-size: 10.5px; margin-top: auto; max-width: 100%; overflow: hidden;
+            position: absolute; bottom: 8px; left: 8px; right: 8px;
+        }
+
+        .backstage .room-number { font-size: 10px; color: var(--text-mid); }
+        .backstage .room-name { font-size: 9px; }
+        .backstage .room-equipment { font-size: 8px; }
+
+        .room-reception .room-number { font-size: 12px; }
+        .room-reception .room-name { font-size: 10.5px; }
+        .room-reception .room-equipment { font-size: 9px; }
+
+        /* ============================
+           FOOTER — PDF-matched crimson
+           ============================ */
+        .footer {
+            background: var(--usc-cardinal);
+            color: rgba(255,255,255,0.92);
+            text-align: center;
+            padding: 10px 40px;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.8px;
+            width: 100%;
+            position: relative;
+            margin-top: auto;
+        }
+
+        .footer-contact {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .footer-location {
+            font-size: 11px;
+            font-weight: 400;
+            opacity: 0.82;
+            margin-top: 2px;
+        }
+
+        .version-info {
+            position: absolute;
+            bottom: 6px;
+            right: 20px;
+            font-size: 8px;
+            color: rgba(255,255,255,0.5);
+            letter-spacing: normal;
+            font-weight: normal;
+        }
+    </style>
+</head>
+<body>
+    <div class="floor-layout-wrapper">
+        <!-- ===== HEADER — matches PDF banner style ===== -->
+        <div class="header">
+            <div class="header-eyebrow">Marshall Behavioral Research Lab</div>
+            <h1>Facilities &amp; Equipment Floor Plan</h1>
+            <div class="header-subtitle">Verna and Peter Dauterive Hall (VPD) · Lower Level (LL) — Suite 102, 110 &amp; 112</div>
+            <div class="header-badge">VPD Lower Level</div>
+        </div>
+        <div class="gold-bar"></div>
+
+        <!-- ===== LEGEND ===== -->
+        <div class="legend-bar">
+            <div class="legend-item"><div class="legend-swatch research"></div>Research / Observation</div>
+            <div class="legend-item"><div class="legend-swatch standard"></div>Standard Lab</div>
+            <div class="legend-item"><div class="legend-swatch office"></div>Office / Conference</div>
+            <div class="legend-item"><div class="legend-swatch reception"></div>Reception / Check-In</div>
+            <div class="legend-item"><div class="legend-swatch backstage"></div>Backstage / Prep</div>
+            <div class="legend-item"><div class="legend-swatch storage"></div>Storage</div>
+        </div>
+
+        <!-- ===== FLOOR GRID ===== -->
+        <div class="floor-layout">
+            <!-- Storage Area -->
+            <div class="storage-area">
+                <div style="position: absolute; left: 25%; transform: translateX(-50%); font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; text-align: center; line-height: 1.2;">
+                    FIELD STUDY AND<br>EQUIPMENT STORAGE
+                </div>
+                <div class="corridor-divider" style="left: 50%; background: rgba(255,255,255,0.25); width: 2px;"></div>
+                <div style="position: absolute; right: 25%; transform: translateX(50%); font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; text-align: center; line-height: 1.2;">
+                    RESEARCHER<br>ASSIGNED STORAGE
+                </div>
+            </div>
+
+            <!-- Upper Corridor -->
+            <div class="corridor corridor-upper">
+                <span class="corridor-upper-text">CORRIDOR</span>
+                <div class="corridor-divider"></div>
+            </div>
+
+            <!-- ===== COLUMN 1: LL-112 Outer Rooms ===== -->
+            <div class="room room-standard room-112-e">
+                <div class="door door-right"></div>
+                <div style="position: absolute; top: 8px; right: 8px; font-size: 12px;">☎️</div>
+                <div style="position: absolute; top: 8px; right: 28px; font-size: 12px;">🚰</div>
+                <div style="position: absolute; top: 26px; right: 8px; font-size: 10px; text-align: right; line-height: 1;">💻 🪑x3 📋</div>
+                <div class="room-number">LL-112-E</div>
+                <div class="room-name">Standard Lab</div>
+                <div class="room-equipment">
+                    <span>Cart Computer</span><span>•</span><span>Table</span><span>•</span><span>3 Chairs</span><span>•</span><span>Sink</span><span>•</span><span>Phone</span>
+                </div>
+            </div>
+
+            <div class="room room-standard room-112-d">
+                <div class="door door-right"></div>
+                <div style="position: absolute; top: 8px; right: 8px; font-size: 10px; text-align: right; line-height: 1;">🖥️ 🪑x3 📋</div>
+                <div class="room-number">LL-112-D</div>
+                <div class="room-name">Standard Lab</div>
+                <div class="room-equipment">
+                    <span>Wall Computer</span><span>•</span><span>Table</span><span>•</span><span>3 Chairs</span>
+                </div>
+            </div>
+
+            <div class="room room-standard room-112-c">
+                <div class="door door-right"></div>
+                <div style="position: absolute; top: 8px; right: 8px; font-size: 10px; text-align: right; line-height: 1;">🖥️ 🪑x3 📋</div>
+                <div class="room-number">LL-112-C</div>
+                <div class="room-name">NOLDUS Lab</div>
+                <div class="room-equipment">
+                    <span>Wall Computer</span><span>•</span><span>Table</span><span>•</span><span>3 Chairs</span>
+                </div>
+            </div>
+
+            <div class="room room-standard room-112-b">
+                <div class="door door-right"></div>
+                <div style="position: absolute; top: 8px; right: 8px; font-size: 10px; text-align: right; line-height: 1;">🖥️ 🪑x3 📋</div>
+                <div class="room-number">LL-112-B</div>
+                <div class="room-name">NOLDUS Lab</div>
+                <div class="room-equipment">
+                    <span>Wall Computer</span><span>•</span><span>Table</span><span>•</span><span>3 Chairs</span>
+                </div>
+            </div>
+
+            <div class="room room-office room-112-a">
+                <div class="door door-right"></div>
+                <div style="position: absolute; top: 8px; right: 8px; font-size: 10px; text-align: right; line-height: 1;">💻 🪑x9 📋 📺</div>
+                <div class="room-number">LL-112-A</div>
+                <div class="room-name">Focus Group / Conference Room</div>
+                <div class="room-equipment">
+                    <span>Cart Computer</span><span>•</span><span>60" TV</span><span>•</span><span>Conference Table</span><span>•</span><span>9 Chairs</span><span>•</span><span>Presentation Equipment</span>
+                </div>
+            </div>
+
+            <!-- ===== COLUMN 2: Left Corridor ===== -->
+            <div class="corridor corridor-vertical corridor-112">LL112 CORRIDOR</div>
+
+            <!-- ===== COLUMN 3: LL-112 Inner Rooms ===== -->
+            <div class="backstage backstage-112">
+                <div class="room-number">BACKSTAGE 112</div>
+                <div class="room-name">Prep Area</div>
+            </div>
+
+            <div class="room room-standard room-112-f">
+                <div class="door door-left"></div>
+                <div style="position: absolute; top: 8px; right: 8px; font-size: 10px; text-align: right; line-height: 1;">🖥️ 🪑x3 📋</div>
+                <div class="room-number">LL-112-F</div>
+                <div class="room-name">NOLDUS Lab</div>
+                <div class="room-equipment">
+                    <span>Wall Computer</span><span>•</span><span>Table</span><span>•</span><span>3 Chairs</span>
+                </div>
+            </div>
+
+            <div class="room room-standard room-112-g">
+                <div class="door door-left"></div>
+                <div style="position: absolute; top: 8px; right: 8px; font-size: 10px; text-align: right; line-height: 1;">🖥️ 🪑x3 📋</div>
+                <div class="room-number">LL-112-G</div>
+                <div class="room-name">NOLDUS Lab</div>
+                <div class="room-equipment">
+                    <span>Wall Computer</span><span>•</span><span>Table</span><span>•</span><span>3 Chairs</span>
+                </div>
+            </div>
+
+            <div class="room room-research room-112-h">
+                <div class="door door-left"></div>
+                <div style="position: absolute; top: 8px; right: 8px; font-size: 10px; text-align: right; line-height: 1;">🪑x4 🖥️x2</div>
+                <div class="room-number">LL-112-H</div>
+                <div class="room-name">Researcher Observation / Control Room</div>
+                <div class="room-equipment">
+                    <span>Multiple Monitors</span><span>•</span><span>Control Station</span><span>•</span><span>Recording Equipment</span><span>•</span><span>Observation Window</span><span>•</span><span>4 Chairs</span>
+                </div>
+            </div>
+
+            <div class="room-reception reception-112">
+                <div style="position: absolute; top: 8px; right: 8px; font-size: 10px; text-align: right; line-height: 1;">🪑 🗃️</div>
+                <div class="room-number">RECEPTION 112</div>
+                <div class="room-name">Check-In / Waiting Area</div>
+                <div class="room-equipment">
+                    <span>Desk</span><span>•</span><span>Chair</span>
+                </div>
+            </div>
+
+            <!-- ===== COLUMN 4: LL-110 Inner Rooms ===== -->
+            <div class="backstage backstage-110">
+                <div class="room-number">BACKSTAGE 110</div>
+                <div class="room-name">Prep Area</div>
+            </div>
+
+            <div class="room room-standard room-110-f">
+                <div class="door door-right"></div>
+                <div style="position: absolute; top: 8px; right: 8px; font-size: 10px; text-align: right; line-height: 1;">🖥️ 🪑x3 📋</div>
+                <div class="room-number">LL-110-F</div>
+                <div class="room-name">BIOPAC and NOLDUS Lab</div>
+                <div class="room-equipment">
+                    <span>Wall Computer</span><span>•</span><span>Table</span><span>•</span><span>3 Chairs</span>
+                </div>
+            </div>
+
+            <div class="room room-standard room-110-g">
+                <div class="door door-right"></div>
+                <div style="position: absolute; top: 8px; right: 8px; font-size: 10px; text-align: right; line-height: 1;">🖥️ 🪑x3 📋</div>
+                <div class="room-number">LL-110-G</div>
+                <div class="room-name">BIOPAC and NOLDUS Lab</div>
+                <div class="room-equipment">
+                    <span>Wall Computer</span><span>•</span><span>Table</span><span>•</span><span>3 Chairs</span>
+                </div>
+            </div>
+
+            <div class="room room-research room-110-h">
+                <div class="door door-right"></div>
+                <div style="position: absolute; top: 8px; right: 8px; font-size: 10px; text-align: right; line-height: 1;">🪑x4 🖥️x2</div>
+                <div class="room-number">LL-110-H</div>
+                <div class="room-name">Researcher Observation / Control Room</div>
+                <div class="room-equipment">
+                    <span>Multiple Monitors</span><span>•</span><span>Control Station</span><span>•</span><span>Recording Equipment</span><span>•</span><span>Observation Window</span><span>•</span><span>4 Chairs</span>
+                </div>
+            </div>
+
+            <div class="room-reception reception-110">
+                <div style="position: absolute; top: 8px; right: 8px; font-size: 12px;">☎️</div>
+                <div style="position: absolute; top: 26px; right: 8px; font-size: 10px; text-align: right; line-height: 1;">🪑 🗃️</div>
+                <div class="room-number">RECEPTION 110</div>
+                <div class="room-name">Check-In / Waiting Area</div>
+                <div class="room-equipment">
+                    <span>Desk</span><span>•</span><span>Chair</span><span>•</span><span>Phone</span>
+                </div>
+            </div>
+
+            <div class="corridor corridor-middle">
+                CORRIDOR
+                <div class="entrance-doors">
+                    <div class="entrance-door"></div>
+                    <div class="entrance-door vertical" style="align-self: center; transform: translateY(-20px);"></div>
+                    <div class="entrance-door"></div>
+                </div>
+            </div>
+
+            <!-- ===== COLUMN 5: Right Corridor ===== -->
+            <div class="corridor corridor-vertical corridor-110">LL110 CORRIDOR</div>
+
+            <!-- ===== COLUMN 6: LL-110 Outer Rooms ===== -->
+            <div class="room room-standard room-110-e">
+                <div class="door door-left"></div>
+                <div style="position: absolute; top: 8px; right: 8px; font-size: 12px;">☎️</div>
+                <div style="position: absolute; top: 8px; right: 28px; font-size: 12px;">🚰</div>
+                <div style="position: absolute; top: 26px; right: 8px; font-size: 10px; text-align: right; line-height: 1;">💻 🪑 📋 🧊</div>
+                <div class="room-number">LL-110-E</div>
+                <div class="room-name">Standard Lab</div>
+                <div class="room-equipment">
+                    <span>Cart Computer</span><span>•</span><span>Table</span><span>•</span><span>Chair</span><span>•</span><span>Fridge</span><span>•</span><span>Sink</span><span>•</span><span>Phone</span>
+                </div>
+            </div>
+
+            <div class="room room-standard room-110-d">
+                <div class="door door-left"></div>
+                <div style="position: absolute; top: 8px; right: 8px; font-size: 10px; text-align: right; line-height: 1;">🖥️ 🪑x3 📋</div>
+                <div class="room-number">LL-110-D</div>
+                <div class="room-name">TOBII Lab</div>
+                <div class="room-equipment">
+                    <span>Wall Computer</span><span>•</span><span>Table</span><span>•</span><span>3 Chairs</span>
+                </div>
+            </div>
+
+            <div class="room room-standard room-110-c">
+                <div class="door door-left"></div>
+                <div style="position: absolute; top: 8px; right: 8px; font-size: 10px; text-align: right; line-height: 1;">🖥️ 🪑x3 📋</div>
+                <div class="room-number">LL-110-C</div>
+                <div class="room-name">TOBII Lab</div>
+                <div class="room-equipment">
+                    <span>Wall Computer</span><span>•</span><span>Table</span><span>•</span><span>3 Chairs</span>
+                </div>
+            </div>
+
+            <div class="room room-standard room-110-b">
+                <div class="door door-left"></div>
+                <div style="position: absolute; top: 8px; right: 8px; font-size: 10px; text-align: right; line-height: 1;">🖥️ 🪑x3 📋</div>
+                <div class="room-number">LL-110-B</div>
+                <div class="room-name">TOBII Lab</div>
+                <div class="room-equipment">
+                    <span>Wall Computer</span><span>•</span><span>Table</span><span>•</span><span>3 Chairs</span>
+                </div>
+            </div>
+
+            <div class="room room-office room-110-a">
+                <div class="door door-left"></div>
+                <div style="position: absolute; top: 8px; right: 8px; font-size: 12px;">☎️</div>
+                <div style="position: absolute; top: 26px; right: 8px; font-size: 10px; text-align: right; line-height: 1;">💻 🪑x4 📋 🗄️</div>
+                <div class="room-number">LL-110-A</div>
+                <div class="room-name">Lab Manager Office</div>
+                <div class="room-equipment">
+                    <span>Desk</span><span>•</span><span>Computer Workstation</span><span>•</span><span>Filing Cabinets</span><span>•</span><span>Meeting Table</span><span>•</span><span>4 Chairs</span><span>•</span><span>Phone</span>
+                </div>
+            </div>
+
+            <!-- Bottom Corridor -->
+            <div class="corridor corridor-bottom">VPD LOWER LEVEL (LL) COMMON AREA</div>
+        </div>
+
+        <!-- ===== FOOTER — PDF-matched crimson bar ===== -->
+        <div class="footer">
+            <div class="footer-contact">huhb@marshall.usc.edu · 213-821-9746</div>
+            <div class="footer-location">Marshall Behavioral Research Lab · VPD Lower Level · LL102</div>
+            <div class="version-info">Version 2.1 · Aug 2025</div>
+        </div>
+    </div>
+</body>
+</html>
